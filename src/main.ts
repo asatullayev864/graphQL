@@ -7,7 +7,7 @@ async function start() {
     logger: ['error', 'warn'],
   });
   const config = app.get(ConfigService);
-  const PORT = process.env.PORT ?? 3030;
+  const PORT = config.get<number>("PORT") ?? 3030;
 
   app.setGlobalPrefix('api');
   

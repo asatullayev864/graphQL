@@ -2,6 +2,15 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+input CreateProductDto {
+  description: String!
+  image: String!
+  isActive: Boolean!
+  name: String!
+  price: Float!
+  stock: Float!
+}
+
 input CreateUserDto {
   email: String!
   name: String!
@@ -14,14 +23,40 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 type Mutation {
+  createProduct(createProduct: CreateProductDto!): Product!
   createUser(createUser: CreateUserDto!): User!
+  removeProduct(id: ID!): ID!
   removeUser(id: ID!): Float!
+  updateProduct(id: ID!, updateProduct: UpdateProductDto!): Product!
   updateUser(id: ID!, updateUser: UpdateUserDto!): User!
 }
 
+type Product {
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  image: String
+  isActive: Boolean!
+  name: String!
+  price: Float!
+  stock: Float!
+  updatedAt: DateTime!
+}
+
 type Query {
+  findAllProduct: [Product!]!
   findAllUsers: [User!]!
+  findOneProduct(id: ID!): Product!
   findOneUser(id: ID!): User!
+}
+
+input UpdateProductDto {
+  description: String
+  image: String
+  isActive: Boolean
+  name: String
+  price: Float
+  stock: Float
 }
 
 input UpdateUserDto {

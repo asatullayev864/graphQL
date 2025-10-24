@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { ProductsModule } from './products/products.module';
 
 
 
@@ -37,8 +38,8 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
       entities: [__dirname + "dist/**/*.entity{.ts,.js}"],
     })
   }),
-    UsersModule
-
+    UsersModule,
+    ProductsModule,
   ],
   controllers: [],
   providers: [],
